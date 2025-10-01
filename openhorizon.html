@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snowflake Horizon: Unified Governance & Discovery Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .feature-card {
+            scroll-margin-top: 80px;
+        }
+        .sidebar-link.active {
+            background-color: #e0f2fe; /* light sky 100 */
+            color: #0c4a6e; /* sky 900 */
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <svg class="h-10 w-10 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639l4.43-4.43a1.012 1.012 0 011.431 1.431L4.431 12l3.466 3.466a1.012 1.012 0 01-1.431 1.431l-4.43-4.43zM21.964 12a1.012 1.012 0 000-.639l-4.43-4.43a1.012 1.012 0 00-1.431 1.431L19.569 12l-3.466 3.466a1.012 1.012 0 001.431 1.431l4.43-4.43z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21.75a1.012 1.012 0 00.72-.31l4.43-4.43a1.012 1.012 0 00-1.431-1.431L12.253 18.98 8.787 15.516a1.012 1.012 0 00-1.431 1.431l4.43 4.43c.2.2.46.31.72.31zM12 2.25a1.012 1.012 0 01.72.31l4.43 4.43a1.012 1.012 0 01-1.431 1.431L12.253 5.02 8.787 8.484a1.012 1.012 0 01-1.431-1.431l4.43-4.43A1.012 1.012 0 0112 2.25z" />
+                    </svg>
+                    <h1 class="text-2xl font-bold text-gray-900 ml-3">Snowflake Horizon Demo</h1>
+                </div>
+                <span class="text-cyan-600 font-semibold">Unified Governance & Discovery</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24">
+        <div class="flex flex-col lg:flex-row lg:space-x-8">
+
+            <!-- Sidebar -->
+            <aside class="w-full lg:w-1/4 lg:sticky top-24 self-start bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8 lg:mb-0">
+                <h2 class="text-lg font-semibold mb-4 text-gray-900">Feature Catalog</h2>
+                <nav id="sidebar-nav" class="space-y-2">
+                    <h3 class="text-sm font-semibold text-cyan-700 uppercase pt-2">AI-Powered Governance</h3>
+                    <a href="#copilot" class="sidebar-link flex items-center p-2 rounded-md text-gray-700 hover:bg-gray-100">Copilot for Horizon</a>
+                    <a href="#ai-description" class="sidebar-link flex items-center p-2 rounded-md text-gray-700 hover:bg-gray-100">AI-Powered Object Description</a>
+
+                    <h3 class="text-sm font-semibold text-cyan-700 uppercase pt-4">Discovery & Interoperability</h3>
+                    <a href="#universal-search" class="sidebar-link flex items-center p-2 rounded-md text-gray-700 hover:bg-gray-100">Universal & External Search</a>
+                    <a href="#lineage" class="sidebar-link flex items-center p-2 rounded-md text-gray-700 hover:bg-gray-100">Data Lineage</a>
+                    <a href="#iceberg" class="sidebar-link flex items-center p-2 rounded-md text-gray-700 hover:bg-gray-100">Open Formats & Interoperability</a>
+
+                    <h3 class="text-sm font-semibold text-cyan-700 uppercase pt-4">Data Quality</h3>
+                    <a href="#quality-monitoring" class="sidebar-link flex items-center p-2 rounded-md text-gray-700 hover:bg-gray-100">Data Quality Monitoring</a>
+
+                    <h3 class="text-sm font-semibold text-cyan-700 uppercase pt-4">Security & Compliance</h3>
+                    <a href="#trust-center" class="sidebar-link flex items-center p-2 rounded-md text-gray-700 hover:bg-gray-100">Trust Center</a>
+                    <a href="#classification" class="sidebar-link flex items-center p-2 rounded-md text-gray-700 hover:bg-gray-100">Sensitive Data Classification</a>
+                    <a href="#access-policies" class="sidebar-link flex items-center p-2 rounded-md text-gray-700 hover:bg-gray-100">Access Policies</a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="w-full lg:w-3/4">
+                <div class="space-y-12">
+                
+                    <!-- Intro -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200 text-center">
+                        <h2 class="text-3xl font-bold text-gray-900">Welcome to the Future of Data Governance</h2>
+                        <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Snowflake Horizon is the built-in governance solution for the AI Data Cloud. It unifies compliance, security, privacy, discovery, and collaboration across your entire data estate. This demo highlights key features, including the latest 2025 Private Preview capabilities.</p>
+                        <div class="mt-6">
+                            <span class="inline-block bg-cyan-100 text-cyan-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">GA</span>
+                            <span class="inline-block bg-purple-100 text-purple-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">Private Preview</span>
+                        </div>
+                    </div>
+                
+                    <!-- Feature: Copilot for Horizon -->
+                    <section id="copilot" class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-2xl font-bold text-gray-900">Copilot for Horizon</h3>
+                            <span class="bg-purple-100 text-purple-800 text-sm font-semibold px-3 py-1 rounded-full">Private Preview</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">The AI assistant for data governance.</p>
+                        
+                        <div class="mt-6 grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">What it is</h4>
+                                <p class="mt-2 text-gray-600">An integrated AI-powered assistant that allows you to perform governance, security, and discovery tasks using natural language. Ask questions, get insights, and take action without writing complex SQL.</p>
+                                
+                                <h4 class="mt-6 text-lg font-semibold text-gray-800">Why it matters</h4>
+                                <p class="mt-2 text-gray-600">Dramatically simplifies governance by making it accessible to a wider audience. It accelerates tasks like identifying sensitive data, understanding access controls, and discovering relevant datasets, boosting productivity for data stewards and analysts alike.</p>
+                            </div>
+                            <div class="bg-gray-900 p-4 rounded-lg font-mono text-sm text-white">
+                                <p class="text-gray-400">// Demo in Action (Natural Language Prompt)</p>
+                                <p class="mt-2 text-green-400">> Show me all tables with PII data that the 'JUNIOR_ANALYST' role can access.</p>
+                                <p class="mt-4 text-gray-400">// Copilot Response (Simulated)</p>
+                                <p class="text-cyan-300">Found 3 tables:</p>
+                                <p class="text-cyan-300">1. <span class="text-yellow-300">PROD.CUSTOMERS.CUSTOMER_INFO</span> (PII: EMAIL, PHONE)</p>
+                                <p class="text-cyan-300">2. <span class="text-yellow-300">HR.EMPLOYEES.SALARY_DATA</span> (PII: SSN)</p>
+                                <p class="text-cyan-300">3. <span class="text-yellow-300">MARKETING.LEADS.CONTACTS</span> (PII: EMAIL)</p>
+                                <p class="mt-2 text-green-400">> Revoke access to HR.EMPLOYEES.SALARY_DATA from this role.</p>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Feature: AI-Powered Object Description -->
+                    <section id="ai-description" class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                         <div class="flex justify-between items-start">
+                            <h3 class="text-2xl font-bold text-gray-900">AI-Powered Object Description</h3>
+                            <span class="bg-cyan-100 text-cyan-800 text-sm font-semibold px-3 py-1 rounded-full">GA</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Automated, intelligent documentation for your data assets.</p>
+                        <div class="mt-6 grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">What it is</h4>
+                                <p class="mt-2 text-gray-600">Leverages Snowflake's Cortex AI to automatically generate context-aware descriptions for tables and columns. With a single click, it analyzes the data and metadata to create meaningful comments.</p>
+                                <h4 class="mt-6 text-lg font-semibold text-gray-800">Why it matters</h4>
+                                <p class="mt-2 text-gray-600">Solves the persistent problem of undocumented data. Good descriptions improve data discovery, foster trust, and reduce the time analysts spend trying to understand what a dataset contains, accelerating time-to-insight.</p>
+                            </div>
+                            <div class="bg-gray-900 p-4 rounded-lg font-mono text-sm text-white">
+                                <p class="text-gray-400">-- Demo in Action (SQL Example)</p>
+                                <p class="mt-2"><span class="text-pink-400">COMMENT ON TABLE</span> prod.customers.customer_info <span class="text-pink-400">IS</span></p>
+                                <p class="mt-1 text-cyan-300">'This table contains primary customer profile information, including unique identifiers, contact details, and account creation timestamps. Generated by Cortex AI.'</p>
+                                <p class="mt-4"><span class="text-pink-400">COMMENT ON COLUMN</span> prod.customers.customer_info.acct_bal <span class="text-pink-400">IS</span></p>
+                                <p class="mt-1 text-cyan-300">'Represents the current account balance for the customer in USD. Generated by Cortex AI.'</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Feature: Universal & External Search -->
+                    <section id="universal-search" class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-2xl font-bold text-gray-900">Universal & External Search</h3>
+                            <span class="bg-purple-100 text-purple-800 text-sm font-semibold px-3 py-1 rounded-full">Private Preview</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Discover all your data assets, wherever they live, from a single interface.</p>
+                        <div class="mt-6 grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">What it is</h4>
+                                <p class="mt-2 text-gray-600">An expansion of Snowflake's search capabilities to discover assets outside of Snowflake. This includes tables in external relational databases (e.g., Postgres, MySQL), BI dashboards, and other semantic models, all without leaving Snowsight.</p>
+                                <h4 class="mt-6 text-lg font-semibold text-gray-800">Why it matters</h4>
+                                <p class="mt-2 text-gray-600">Breaks down data silos by providing a true single pane of glass for data discovery. Users can find the most relevant asset for their needs, regardless of where it's stored, leading to better-informed decisions and reduced data duplication.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-inner">
+                                <p class="text-sm font-medium text-gray-500">Demo in Action (UI Search)</p>
+                                <div class="mt-2 bg-gray-100 p-3 rounded-md">
+                                    <p class="text-gray-800">In Snowsight's search bar, a user types:</p>
+                                    <p class="mt-1 font-semibold text-cyan-700">"monthly active users"</p>
+                                    <p class="mt-3 text-gray-800">Search results show:</p>
+                                    <ul class="list-disc list-inside mt-1 text-gray-600 space-y-1">
+                                        <li><span class="font-semibold">[Snowflake Table]</span> ANALYTICS.AGG.MAU_STATS</li>
+                                        <li><span class="font-semibold">[Tableau Dashboard]</span> MAU Performance Dashboard</li>
+                                        <li><span class="font-semibold">[External Postgres]</span> prod_rds.public.active_users</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Feature: Data Lineage -->
+                    <section id="lineage" class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-2xl font-bold text-gray-900">Data Lineage</h3>
+                            <span class="bg-cyan-100 text-cyan-800 text-sm font-semibold px-3 py-1 rounded-full">GA</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Visualize the flow of data across your entire ecosystem.</p>
+                        <div class="mt-6 grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">What it is</h4>
+                                <p class="mt-2 text-gray-600">An interactive graph in Snowsight that visualizes both upstream sources and downstream dependencies for any table, view, or column. It tracks data movement (e.g., CTAS, INSERT) and object dependencies.</p>
+                                <h4 class="mt-6 text-lg font-semibold text-gray-800">Why it matters</h4>
+                                <p class="mt-2 text-gray-600">Essential for impact analysis, root cause analysis, and compliance. Data teams can confidently make changes knowing what will be affected downstream. Auditors can easily trace the origins of sensitive data.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-inner text-center">
+                                 <p class="text-sm font-medium text-gray-500">Demo in Action (UI Visualization)</p>
+                                 <div class="mt-2 flex items-center justify-center space-x-2 text-sm">
+                                     <div class="bg-gray-100 p-3 rounded-lg border border-gray-300">
+                                         <p class="font-bold">RAW.STG_ORDERS</p>
+                                         <p class="text-xs text-gray-500">(Source Table)</p>
+                                     </div>
+                                     <p class="text-2xl text-gray-400">&rarr;</p>
+                                     <div class="bg-sky-100 p-3 rounded-lg border border-sky-300 ring-2 ring-sky-200">
+                                         <p class="font-bold">ANALYTICS.FCT_ORDERS</p>
+                                         <p class="text-xs text-gray-500">(Target Table)</p>
+                                     </div>
+                                      <p class="text-2xl text-gray-400">&rarr;</p>
+                                     <div class="bg-green-100 p-3 rounded-lg border border-green-300">
+                                         <p class="font-bold">REPORTS.SALES_VIEW</p>
+                                         <p class="text-xs text-gray-500">(Downstream View)</p>
+                                     </div>
+                                 </div>
+                                 <p class="mt-3 text-xs text-gray-500">In Snowsight, users can click on any object to expand its lineage and trace dependencies at the column level.</p>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Feature: Open Formats & Interoperability -->
+                    <section id="iceberg" class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-2xl font-bold text-gray-900">Open Formats & Interoperability</h3>
+                            <span class="bg-purple-100 text-purple-800 text-sm font-semibold px-3 py-1 rounded-full">Private Preview</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Govern your data lakehouse without vendor lock-in.</p>
+                        <div class="mt-6 grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">What it is</h4>
+                                <p class="mt-2 text-gray-600">Enhanced support for Apache Iceberg tables, including **Catalog-Linked Databases** that sync Horizon with external Iceberg REST catalogs (like AWS Glue or Polaris). This allows Horizon to govern Iceberg tables managed outside of Snowflake.</p>
+                                <h4 class="mt-6 text-lg font-semibold text-gray-800">Why it matters</h4>
+                                <p class="mt-2 text-gray-600">Provides true architectural freedom. Organizations can adopt an open data lakehouse strategy, using the best engine for the job (e.g., Spark, Snowflake) while maintaining a single, unified governance layer across all their Iceberg data with Snowflake Horizon.</p>
+                            </div>
+                            <div class="bg-gray-900 p-4 rounded-lg font-mono text-sm text-white">
+                                <p class="text-gray-400">-- Demo in Action (SQL Example)</p>
+                                <p class="text-gray-400">-- Link an external Iceberg catalog to Snowflake</p>
+                                <p class="mt-2"><span class="text-pink-400">CREATE DATABASE</span> my_glue_catalog</p>
+                                <p><span class="text-pink-400">FROM CATALOG INTEGRATION</span> 'glue_cat_integration'</p>
+                                <p><span class="text-pink-400">CATALOG_NAMESPACE</span> = 'iceberg_prod_db';</p>
+                                <p class="mt-4 text-gray-400">-- Now, govern the external table using Horizon</p>
+                                <p class="mt-2"><span class="text-pink-400">CREATE MASKING POLICY</span> pii_mask <span class="text-pink-400">AS</span> (val <span class="text-cyan-300">string</span>) ...;</p>
+                                <p><span class="text-pink-400">ALTER TABLE</span> my_glue_catalog.public.customers</p>
+                                <p><span class="text-pink-400">MODIFY COLUMN</span> email</p>
+                                <p><span class="text-pink-400">SET MASKING POLICY</span> pii_mask;</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Feature: Data Quality Monitoring -->
+                    <section id="quality-monitoring" class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-2xl font-bold text-gray-900">Data Quality Monitoring</h3>
+                            <span class="bg-cyan-100 text-cyan-800 text-sm font-semibold px-3 py-1 rounded-full">GA</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Build trust in your data with native, automated checks.</p>
+                        <div class="mt-6 grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">What it is</h4>
+                                <p class="mt-2 text-gray-600">A framework using **Data Metric Functions (DMFs)** to define, measure, and monitor the quality of your data. Snowflake provides system DMFs (e.g., `NULL_COUNT`, `UNIQUENESS`) and allows you to create custom ones to enforce business-specific rules.</p>
+                                <h4 class="mt-6 text-lg font-semibold text-gray-800">Why it matters</h4>
+                                <p class="mt-2 text-gray-600">Proactively identifies and manages data quality issues before they impact downstream analytics, AI models, or business decisions. It operationalizes data quality, making it a systematic part of your data pipelines rather than a reactive afterthought.</p>
+                            </div>
+                            <div class="bg-gray-900 p-4 rounded-lg font-mono text-sm text-white">
+                                <p class="text-gray-400">-- Demo in Action (SQL Example)</p>
+                                <p class="text-gray-400">-- Associate a system metric to a table</p>
+                                <p class="mt-2"><span class="text-pink-400">ALTER TABLE</span> prod.customers.customer_info</p>
+                                <p><span class="text-pink-400">ADD DATA METRIC FUNCTION</span> snowflake.core.null_count <span class="text-pink-400">ON</span> (customer_id);</p>
+                                <p class="mt-4 text-gray-400">-- Query the results</p>
+                                <p class="mt-2"><span class="text-pink-400">SELECT * FROM</span> TABLE(snowflake.information_schema.data_metric_function_results);</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Feature: Trust Center -->
+                    <section id="trust-center" class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-2xl font-bold text-gray-900">Trust Center</h3>
+                            <span class="bg-cyan-100 text-cyan-800 text-sm font-semibold px-3 py-1 rounded-full">GA</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">A unified view of your security, compliance, and governance posture.</p>
+                        <div class="mt-6 grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">What it is</h4>
+                                <p class="mt-2 text-gray-600">A centralized dashboard in Snowsight that provides continuous monitoring of your account's security posture. It identifies risks, such as missing network policies or inactive users, and provides recommendations to address them.</p>
+                                <h4 class="mt-6 text-lg font-semibold text-gray-800">Why it matters</h4>
+                                <p class="mt-2 text-gray-600">Simplifies security management by proactively highlighting potential vulnerabilities. It gives security administrators a single source of truth to quickly assess and improve the overall security and compliance of their Snowflake environment.</p>
+                            </div>
+                             <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-inner">
+                                <p class="text-sm font-medium text-gray-500">Demo in Action (UI Insights)</p>
+                                 <div class="mt-2 bg-gray-100 p-3 rounded-md">
+                                    <p class="text-gray-800">The Trust Center dashboard displays cards like:</p>
+                                    <ul class="list-none mt-1 text-gray-600 space-y-2">
+                                        <li class="p-2 bg-yellow-100 border-l-4 border-yellow-500 rounded"><span class="font-semibold">Medium Risk:</span> 3 roles have not been used in 90 days.</li>
+                                        <li class="p-2 bg-red-100 border-l-4 border-red-500 rounded"><span class="font-semibold">High Risk:</span> Network policy not applied to ACCOUNTADMIN.</li>
+                                         <li class="p-2 bg-green-100 border-l-4 border-green-500 rounded"><span class="font-semibold">Passed:</span> All users have MFA enabled.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Feature: Sensitive Data Classification -->
+                    <section id="classification" class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-2xl font-bold text-gray-900">Sensitive Data Classification</h3>
+                            <span class="bg-cyan-100 text-cyan-800 text-sm font-semibold px-3 py-1 rounded-full">GA</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Automatically identify and tag sensitive data at scale.</p>
+                        <div class="mt-6 grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">What it is</h4>
+                                <p class="mt-2 text-gray-600">A powerful feature that automatically scans your data and applies system-defined tags (like `PII`, `EMAIL`, `PHONE`) to columns containing sensitive information. This uses Snowflake's built-in classifiers.</p>
+                                <h4 class="mt-6 text-lg font-semibold text-gray-800">Why it matters</h4>
+                                <p class="mt-2 text-gray-600">Automates the critical first step of data protection: knowing where your sensitive data resides. This enables tag-based masking policies, targeted auditing, and helps ensure compliance with regulations like GDPR and CCPA.</p>
+                            </div>
+                            <div class="bg-gray-900 p-4 rounded-lg font-mono text-sm text-white">
+                                <p class="text-gray-400">-- Demo in Action (SQL Example)</p>
+                                <p class="text-gray-400">-- Run classification on a table</p>
+                                <p class="mt-2"><span class="text-pink-400">CALL</span> snowflake.data_privacy.associate_semantic_category_tags(</p>
+                                <p><span class="text-cyan-300">    'prod.customers.customer_info',</span></p>
+                                <p><span class="text-cyan-300">    NULL,</span></p>
+                                <p><span class="text-cyan-300">    10000</span></p>
+                                <p>);</p>
+                                <p class="mt-4 text-gray-400">-- The system automatically applies tags like:</p>
+                                <p class="text-gray-400">-- 'snowflake.core.pii' on the EMAIL column</p>
+                            </div>
+                        </div>
+                    </section>
+                    
+                     <!-- Feature: Access Policies -->
+                    <section id="access-policies" class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-2xl font-bold text-gray-900">Dynamic Masking & Row-Access Policies</h3>
+                            <span class="bg-cyan-100 text-cyan-800 text-sm font-semibold px-3 py-1 rounded-full">GA</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Granular, policy-based control over data visibility.</p>
+                        <div class="mt-6 grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">What it is</h4>
+                                <p class="mt-2 text-gray-600">A set of policy objects to control data access at query time. **Dynamic Data Masking** redacts column data for specific roles (e.g., showing `*****` for an email address), while **Row-Access Policies** filter which rows are visible based on user attributes.</p>
+                                <h4 class="mt-6 text-lg font-semibold text-gray-800">Why it matters</h4>
+                                <p class="mt-2 text-gray-600">Enables the principle of least privilege in a scalable way. You can govern access from a central policy without creating multiple secure views, simplifying administration and ensuring consistent data protection across your organization.</p>
+                            </div>
+                            <div class="bg-gray-900 p-4 rounded-lg font-mono text-sm text-white">
+                                <p class="text-gray-400">-- Demo in Action (SQL Example)</p>
+                                <p class="text-gray-400">-- Create a masking policy</p>
+                                <p class="mt-2"><span class="text-pink-400">CREATE MASKING POLICY</span> email_mask <span class="text-pink-400">AS</span> (val <span class="text-cyan-300">string</span>) <span class="text-pink-400">RETURNS</span> <span class="text-cyan-300">string</span> -></p>
+                                <p>  <span class="text-pink-400">CASE WHEN</span> current_role() <span class="text-pink-400">IN</span> ('HR_MANAGER') <span class="text-pink-400">THEN</span> val</p>
+                                <p>  <span class="text-pink-400">ELSE</span> '********'</p>
+                                <p>  <span class="text-pink-400">END</span>;</p>
+                                <p class="mt-4 text-gray-400">-- Apply it to a column</p>
+                                <p><span class="text-pink-400">ALTER TABLE</span> hr.employees <span class="text-pink-400">MODIFY COLUMN</span> email</p>
+                                <p><span class="text-pink-400">SET MASKING POLICY</span> email_mask;</p>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            </main>
+
+        </div>
+    </div>
+    
+    <footer class="bg-white mt-16 border-t">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-gray-500">
+            <p>&copy; 2025 Snowflake Inc. This is a conceptual demo for illustration purposes.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.feature-card');
+            const navLinks = document.querySelectorAll('.sidebar-link');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: "-50% 0px -50% 0px" });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
